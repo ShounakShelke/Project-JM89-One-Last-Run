@@ -1,0 +1,2 @@
+-keep class com.stridepulse.tracker.data.** { *; }
+-dontwarn org.osmdroid.**
