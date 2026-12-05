@@ -5,6 +5,7 @@ import android.content.Intent
 import android.graphics.*
 import android.net.Uri
 import androidx.core.content.FileProvider
+import com.stridepulse.tracker.R
 import com.stridepulse.tracker.data.RunSessionEntity
 import com.stridepulse.tracker.data.TrackPointEntity
 import com.stridepulse.tracker.domain.IntervalPhase
@@ -32,23 +33,57 @@ object RunExporters {
 
         val primaryTextColor = if (lightTextForDarkPhotos) Color.WHITE else Color.parseColor("#0B0F17")
         val secondaryTextColor = if (lightTextForDarkPhotos) Color.parseColor("#CBD5E1") else Color.parseColor("#334155")
-        val runColor = Color.parseColor("#C6FF00")
+        val jm89Purple = Color.parseColor("#B347FF")
+        val apriliaRed = Color.parseColor("#E10600")
+        val runColor = jm89Purple
         val walkColor = Color.parseColor("#00E5FF")
+
+        // Stamp official JM89 runner emblem onto top-left
+        val logoSize = 112
+        val logoLeft = 80f
+        val logoTop = 64f
+        val rawLogo = BitmapFactory.decodeResource(context.resources, R.drawable.jm89_logo)
+        if (rawLogo != null) {
+            val scaledLogo = Bitmap.createScaledBitmap(rawLogo, logoSize, logoSize, true)
+            val clipPath = Path().apply {
+                addCircle(logoLeft + logoSize / 2f, logoTop + logoSize / 2f, logoSize / 2f, Path.Direction.CW)
+            }
+            canvas.save()
+            canvas.clipPath(clipPath)
+            canvas.drawBitmap(scaledLogo, logoLeft, logoTop, null)
+            canvas.restore()
+
+            val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
+                strokeWidth = 4f
+                color = jm89Purple
+            }
+            canvas.drawCircle(logoLeft + logoSize / 2f, logoTop + logoSize / 2f, logoSize / 2f, ringPaint)
+            scaledLogo.recycle()
+            if (rawLogo !== scaledLogo) rawLogo.recycle()
+        }
 
         val dateStr = SimpleDateFormat("dd MMM yyyy · HH:mm", Locale.US).format(Date(session.startTimeMs))
         val badgePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = if (lightTextForDarkPhotos) Color.argb(170, 15, 23, 42) else Color.argb(200, 241, 245, 249)
+            color = if (lightTextForDarkPhotos) Color.argb(185, 20, 18, 28) else Color.argb(210, 241, 245, 249)
             style = Paint.Style.FILL
         }
-        val badgeRect = RectF(80f, 80f, 680f, 165f)
-        canvas.drawRoundRect(badgeRect, 42f, 42f, badgePaint)
+        val badgeRect = RectF(214f, 76f, 995f, 164f)
+        canvas.drawRoundRect(badgeRect, 44f, 44f, badgePaint)
+
+        val badgeBorderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = apriliaRed
+            style = Paint.Style.STROKE
+            strokeWidth = 2.5f
+        }
+        canvas.drawRoundRect(badgeRect, 44f, 44f, badgeBorderPaint)
 
         val badgeTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = if (lightTextForDarkPhotos) runColor else Color.parseColor("#0F172A")
-            textSize = 34f
+            color = if (lightTextForDarkPhotos) jm89Purple else Color.parseColor("#0F172A")
+            textSize = 31f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
-        canvas.drawText("${session.c25kTitle.uppercase()}  |  $dateStr", 112f, 134f, badgeTextPaint)
+        canvas.drawText("JM89 · ${session.c25kTitle.uppercase()}  |  $dateStr", 244f, 131f, badgeTextPaint)
 
         if (points.size >= 2) {
             val minLat = points.minOf { it.latitude }
@@ -126,10 +161,10 @@ object RunExporters {
             color = secondaryTextColor
             textSize = 26f
         }
-        canvas.drawText("● RUN PACE   ● WALK / RECOVERY   ·   STRIDEPULSE", 85f, 1275f, legendPaint)
+        canvas.drawText("● RUN PACE (JM89)   ● WALK / RECOVERY   ·   ONE-LAST-RUN", 85f, 1275f, legendPaint)
 
         val dir = File(context.cacheDir, "stickers").apply { mkdirs() }
-        val file = File(dir, "stridepulse_sticker_${session.id}.png")
+        val file = File(dir, "jm89_sticker_${session.id}.png")
         FileOutputStream(file).use { out ->
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
         }
@@ -143,7 +178,7 @@ object RunExporters {
         }
         val sb = StringBuilder()
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
-        sb.append("<gpx version=\"1.1\" creator=\"StridePulse Offline\" xmlns=\"http://www.topografix.com/GPX/1/1\">\n")
+        sb.append("<gpx version=\"1.1\" creator=\"Project JM89 One-Last-Run Offline\" xmlns=\"http://www.topografix.com/GPX/1/1\">\n")
         sb.append("  <trk><name>${session.c25kTitle}</name><trkseg>\n")
         for (pt in points) {
             sb.append("    <trkpt lat=\"${pt.latitude}\" lon=\"${pt.longitude}\">")
@@ -203,6 +238,7 @@ object RunExporters {
         }
         val json = """
         {
+          "app": "Project JM89 One-Last-Run",
           "id": ${session.id},
           "program": "${session.c25kTitle}",
           "distance_meters": ${session.totalDistanceMeters},

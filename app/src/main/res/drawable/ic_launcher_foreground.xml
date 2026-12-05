@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle Aprilia Racing Red speed arc accent -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E10600"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:pathData="M24,74 Q54,84 84,74" />
+
+    <!-- Bold JM89 emblem centered directly above runner -->
+    <!-- J -->
+    <path
+        android:fillColor="#B347FF"
+        android:pathData="M29,24 L37,24 L37,33 C37,35.5 35.3,37 32.5,37 C29.8,37 28,35.6 28,33.2 L30.8,33.2 C30.8,34.2 31.5,34.7 32.5,34.7 C33.5,34.7 34.1,34.1 34.1,33 L34.1,26.4 L29,26.4 Z" />
+    <!-- M -->
+    <path
+        android:fillColor="#B347FF"
+        android:pathData="M40,36.8 L40,24 L43.4,24 L46.8,31.2 L50.2,24 L53.6,24 L53.6,36.8 L50.8,36.8 L50.8,28.8 L47.8,35.2 L45.8,35.2 L42.8,28.8 L42.8,36.8 Z" />
+    <!-- 8 -->
+    <path
+        android:fillColor="#B347FF"
+        android:fillType="evenOdd"
+        android:pathData="M56.8,24 L65.4,24 L65.4,36.8 L56.8,36.8 Z M59.5,26.3 L59.5,29.2 L62.7,29.2 L62.7,26.3 Z M59.5,31.4 L59.5,34.5 L62.7,34.5 L62.7,31.4 Z" />
+    <!-- 9 -->
+    <path
+        android:fillColor="#B347FF"
+        android:fillType="evenOdd"
+        android:pathData="M68.4,24 L77,24 L77,36.8 L69.2,36.8 L69.2,34.4 L74.2,34.4 L74.2,31.8 L68.4,31.8 Z M71.1,26.3 L71.1,29.6 L74.2,29.6 L74.2,26.3 Z" />
+
+    <!-- Electric Purple (#B347FF) Running Man Silhouette -->
+    <path
+        android:fillColor="#B347FF"
+        android:pathData="M62,43.5 C64.2,43.5 66,41.7 66,39.5 C66,37.3 64.2,35.5 62,35.5 C59.8,35.5 58,37.3 58,39.5 C58,41.7 59.8,43.5 62,43.5 Z" />
+    <path
+        android:fillColor="#B347FF"
+        android:pathData="M55.8,45.2 L45.2,48.6 L41.8,56.2 L45.1,57.6 L47.8,51.6 L52.2,50.3 L48.4,61.2 L38.5,67.5 L40.6,70.8 L51.8,63.7 L54.6,56.6 L60.2,61.6 L57.5,73.5 L61.3,74.4 L64.5,60.3 L57.6,54.1 L59.4,49.5 L64.2,53.8 L71.8,53.8 L71.8,50.2 L65.8,50.2 L60.4,45.4 C59.1,44.4 57.3,44.7 55.8,45.2 Z" />
+</vector>

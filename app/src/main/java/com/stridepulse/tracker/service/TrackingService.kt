@@ -20,7 +20,9 @@ import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
+import android.graphics.BitmapFactory
 import com.stridepulse.tracker.MainActivity
+import com.stridepulse.tracker.R
 import com.stridepulse.tracker.data.RunSessionEntity
 import com.stridepulse.tracker.data.StrideDatabase
 import com.stridepulse.tracker.data.TrackPointEntity
@@ -413,9 +415,11 @@ class TrackingService : LifecycleService(), LocationListener, SensorEventListene
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("StridePulse")
+            .setContentTitle("Project JM89 · One-Last-Run")
             .setContentText(text)
-            .setSmallIcon(android.R.drawable.ic_menu_mylocation)
+            .setSmallIcon(R.drawable.ic_jm89_notification)
+            .setLargeIcon(BitmapFactory.decodeResource(resources, R.drawable.jm89_logo))
+            .setColor(0xFFB347FF.toInt())
             .setContentIntent(openIntent)
             .setOngoing(true)
             .build()

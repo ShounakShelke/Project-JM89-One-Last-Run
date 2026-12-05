@@ -43,6 +43,7 @@ import com.stridepulse.tracker.domain.*
 import com.stridepulse.tracker.export.RunExporters
 import com.stridepulse.tracker.service.CueVerbosity
 import com.stridepulse.tracker.service.LiveTrackingState
+import com.stridepulse.tracker.ui.components.Jm89LogoBadge
 import com.stridepulse.tracker.service.TrackingService
 import com.stridepulse.tracker.ui.theme.*
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -201,12 +202,10 @@ fun LiveRunScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    "STRIDEPULSE",
-                    color = ElectricLime,
-                    fontWeight = FontWeight.Black,
-                    fontSize = 20.sp,
-                    letterSpacing = 1.5.sp
+                Jm89LogoBadge(
+                    subtitle = "ONE-LAST-RUN",
+                    logoSize = 34.dp,
+                    compact = true
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(
@@ -384,6 +383,8 @@ fun LiveRunScreen(
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
+                    Jm89LogoBadge(subtitle = "ONE-LAST-RUN", logoSize = 44.dp)
+                    Spacer(Modifier.height(24.dp))
                     Icon(Icons.Default.Lock, contentDescription = null, tint = ElectricLime, modifier = Modifier.size(48.dp))
                     Spacer(Modifier.height(16.dp))
                     Text("POCKET LOCK ACTIVE", color = ElectricLime, fontWeight = FontWeight.Bold, fontSize = 18.sp)
@@ -462,7 +463,14 @@ fun HistoryDashboardScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            Text("TRAINING LOG & TRENDS", color = ElectricLime, fontWeight = FontWeight.Black, fontSize = 20.sp)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("TRAINING LOG & TRENDS", color = ElectricLime, fontWeight = FontWeight.Black, fontSize = 18.sp)
+                Jm89LogoBadge(subtitle = "", logoSize = 26.dp, compact = true)
+            }
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 MetricTile("TOTAL RUNS", "${sessions.size}", ElectricCyan, Modifier.weight(1f))
@@ -553,11 +561,18 @@ fun SessionDetailScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = ElectricLime)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = ElectricLime)
+                    }
+                    Text(session.c25kTitle, color = TextPrimary, fontWeight = FontWeight.Black, fontSize = 18.sp)
                 }
-                Text(session.c25kTitle, color = TextPrimary, fontWeight = FontWeight.Black, fontSize = 20.sp)
+                Jm89LogoBadge(subtitle = "", logoSize = 26.dp, compact = true)
             }
         }
 

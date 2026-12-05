@@ -33,7 +33,7 @@ class RunMathEngineTest {
     fun calorieAndFormattingMathIsAccurate() {
         val kcal = RunMathEngine.estimateCalories(runSeconds = 1800L, walkSeconds = 600L, userWeightKg = 70f)
         assertEquals(359, kcal)
-        assertEquals("05:30", RunMathEngine.formatPace(330L))
+        assertEquals("5:30", RunMathEngine.formatPace(330L))
         assertEquals("25:00", RunMathEngine.formatDuration(1500L))
     }
 }

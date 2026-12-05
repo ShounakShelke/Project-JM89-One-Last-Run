@@ -15,7 +15,9 @@
     <application
         android:name=".StridePulseApp"
         android:allowBackup="true"
-        android:label="StridePulse"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="JM89 Run"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.NoActionBar">
 

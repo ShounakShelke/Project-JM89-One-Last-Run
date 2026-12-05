@@ -1,4 +1,4 @@
-name: Build & Test StridePulse APK
+name: Build & Test JM89 One-Last-Run APK
 
 on:
   push:
@@ -24,7 +24,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v3
 
       - name: Run Unit & Logic Verification Tests
-        run: gradle testDebugUnitTest --no-daemon
+        run: gradle testDebugUnitTest --no-daemon --stacktrace
+
+      - name: Run Android Lint Checks
+        run: gradle lintDebug --no-daemon
 
       - name: Build Debug & Release APKs
         run: gradle assembleDebug assembleRelease --no-daemon
@@ -32,7 +35,7 @@ jobs:
       - name: Upload Tested APKs
         uses: actions/upload-artifact@v4
         with:
-          name: StridePulse-APKs
+          name: JM89-OneLastRun-APKs
           path: |
             app/build/outputs/apk/debug/*.apk
             app/build/outputs/apk/release/*.apk
