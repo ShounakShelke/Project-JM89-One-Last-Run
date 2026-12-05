@@ -72,13 +72,13 @@ app/src/main/
 
 ## Testing & Building the `.apk`
 
-### 1. GitHub Actions (Zero Local Setup)
-Push to `main` or `master`. The [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml) workflow automatically runs:
-1. `gradle testDebugUnitTest --no-daemon --stacktrace` (runs `RunMathEngineTest` & `Jm89VerificationSuiteTest`)
-2. `gradle lintDebug --no-daemon`
-3. `gradle assembleDebug assembleRelease --no-daemon`
-
-Download `app-debug.apk` and `app-release.apk` from **Actions → Artifacts → `JM89-OneLastRun-APKs`**.
+### 1. GitHub Releases & Actions (Zero Local Setup)
+- **GitHub Releases (`v1.0.1`+):** Download `JM89-OneLastRun-v1.0.1-release.apk`, `JM89-OneLastRun-v1.0.1-debug.apk`, or `JM89-OneLastRun-v1.0.1-package.zip` directly from the repository's **Releases** page.
+- **GitHub Actions:** Every push to `main`/`master` or `v*` tag triggers [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml), which automatically runs:
+  1. `gradle testDebugUnitTest --no-daemon --stacktrace` (runs `RunMathEngineTest` & `Jm89VerificationSuiteTest`)
+  2. `gradle lintDebug --no-daemon`
+  3. `gradle assembleDebug assembleRelease --no-daemon`
+  4. Packages versioned APKs + `SHA256SUMS.txt` + `.zip` bundle into **Actions → Artifacts → `JM89-OneLastRun-APKs`** and publishes a GitHub Release on `v*` tags.
 
 ### 2. Local Build (macOS / Linux with JDK 17+ & Gradle 8.7+)
 ```bash
